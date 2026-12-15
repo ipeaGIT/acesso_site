@@ -1,0 +1,49 @@
+{{/* AOP Lab "Atlas" header.
+     Full lockup at the top of the page; compacts to the plain mark on scroll (js/aop.js) and on mobile.
+     The id navbar-main is kept because Academic's scrollspy and search JS look for it. */}}
+{{ $current_page := . }}
+{{ $is_pt := eq site.Language.Lang "pt" }}
+{{ $lockup := cond $is_pt "img/brand/aop-lab_horizontal-pt_color.svg" "img/brand/aop-lab_horizontal_color.svg" }}
+{{ $lockup_alt := cond $is_pt "AOP Lab — Lab de Acesso a Oportunidades" "AOP Lab — Access to Opportunities Lab" }}
+<header class="site-header{{ if eq .Type "maps" }} is-compact is-fixed{{ end }}" id="navbar-main">
+  <div class="wrap">
+    <a class="brand" href="{{ "/" | relLangURL }}" aria-label="{{ cond $is_pt "AOP Lab — página inicial" "AOP Lab — home" }}">
+      <img class="lockup" src="{{ $lockup | relURL }}" width="260" height="81" alt="{{ $lockup_alt }}">
+      <img class="brand-mark" src="{{ "img/brand/aop-lab_mark_color.svg" | relURL }}" width="48" height="54" alt="AOP Lab">
+    </a>
+
+    <button class="menu-btn" type="button" data-toggle="collapse" data-target="#aop-nav" aria-controls="aop-nav" aria-expanded="false">
+      {{ cond $is_pt "Menu" "Menu" }}
+    </button>
+
+    <nav class="nav collapse" id="aop-nav" aria-label="{{ cond $is_pt "Principal" "Main" }}">
+      <ul>
+        {{ range site.Menus.main }}
+          {{ $active := in $current_page.RelPermalink (.URL | relLangURL) }}
+          {{ if eq (.URL | relLangURL) ("/" | relLangURL) }}{{ $active = false }}{{ end }}
+          <li><a href="{{ .URL | relLangURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+      <div class="nav-tools">
+        {{ if site.Params.search.engine }}
+        <a class="search js-search" href="#" aria-label="{{ cond $is_pt "Buscar" "Search" }}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+        {{ end }}
+        <span class="lang">
+          {{ range sort site.Languages "Lang" "desc" }}
+            {{ $lang := .Lang }}
+            {{ $label := upper $lang }}
+            {{ if eq $lang site.Language.Lang }}
+              <b aria-current="true">{{ $label }}</b>
+            {{ else }}
+              {{ $target := "" }}
+              {{ range $current_page.Translations }}{{ if eq .Lang $lang }}{{ $target = .RelPermalink }}{{ end }}{{ end }}
+              {{ if not $target }}{{ range site.Home.AllTranslations }}{{ if eq .Lang $lang }}{{ $target = .RelPermalink }}{{ end }}{{ end }}{{ end }}
+              <a href="{{ $target }}" hreflang="{{ $lang }}" lang="{{ $lang }}">{{ $label }}</a>
+            {{ end }}
+            <span class="sep" aria-hidden="true">|</span>
+          {{ end }}
+        </span>
+      </div>
+    </nav>
+  </div>
+</header>

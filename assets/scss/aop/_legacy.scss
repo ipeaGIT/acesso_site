@@ -1,0 +1,8 @@
+// Classes still used by existing content (kept from the old custom.scss).
+.column-left { float: left; width: 33.333%; }
+.column-right { float: right; width: 33.333%; }
+.column-center { display: inline-block; width: 33.333%; }
+.hero-title { font-size: 2rem; margin-top: 0; line-height: 1; }
+.hero-lead { max-width: 768px; font-size: 1.2rem; }
+.icon:not(svg) { display: inline-block; padding: 15px; }
+.shiny-app-frame { position: fixed; left: 0; top: var(--nav-h-compact); bottom: 0; right: 0; }

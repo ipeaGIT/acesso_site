@@ -15,3 +15,5 @@
   contentDir = "content/en/"
   title = "Access to Oportunities"
   logo = "logos/logo_en_teste.png"
+  [en.params]
+    sharing_image = "brand/aop-lab_og_1200x630.png"

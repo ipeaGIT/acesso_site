@@ -1,0 +1,57 @@
+{{/* AOP Lab "Atlas" override of Academic's compact list item.
+     Publications: title (serif), authors, year · venue, the same link buttons as before
+     (PDF, Cite, Code, Dataset, DOI, custom links) and the cover thumbnail on the side. */}}
+{{ $item := . }}
+{{ $link := $item.RelPermalink }}
+{{ $target := "" }}
+{{ if $item.Params.external_link }}
+  {{ $link = $item.Params.external_link }}
+  {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+{{ end }}
+{{ $show_meta := in (slice "publication" "talk" "project") $item.Type }}
+
+{{/* Summary only for non-publication items (publication lists stay bibliographic). */}}
+{{ $summary := "" }}
+{{ if ne $item.Type "publication" }}
+  {{ if $item.Params.summary }}
+    {{ $summary = $item.Params.summary | markdownify | emojify }}
+  {{ else if $item.Params.abstract }}
+    {{ $summary = $item.Params.abstract | markdownify | emojify }}
+  {{ else if $item.Truncated }}
+    {{ $summary = $item.Summary }}
+  {{ end }}
+{{ end }}
+
+<article class="aop-item stream-item">
+  <div class="aop-item-body">
+    <h3 class="aop-item-title"><a href="{{ $link }}" {{ $target | safeHTMLAttr }}>{{ $item.Title }}</a></h3>
+
+    {{ with $summary }}<p class="aop-item-summary">{{ . | plainify | truncate 160 }}</p>{{ end }}
+
+    {{ if $show_meta }}
+    <div class="aop-item-meta">
+      {{ with $item.Params.authors }}<span class="authors">{{ partial "page_metadata_authors" $item }}</span>{{ end }}
+      {{ if eq $item.Type "publication" }}
+      <span class="venue">
+        {{ if not $item.Date.IsZero }}<span class="yr">{{ $item.Date.Format "2006" }}</span>{{ end }}
+        {{ with $item.Params.publication }}<span class="sep" aria-hidden="true">·</span> {{ . | markdownify }}{{ end }}
+      </span>
+      {{ end }}
+      {{ if eq $item.Type "talk" }}<span class="venue">{{ partial "functions/get_event_dates" $item }}{{ with $item.Params.location }} · {{ . }}{{ end }}</span>{{ end }}
+    </div>
+    <div class="pub-links">
+      {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+    </div>
+    {{ else }}
+      {{ partial "page_metadata" (dict "page" $item "is_list" 1) }}
+    {{ end }}
+  </div>
+
+  {{ $resource := ($item.Resources.ByType "image").GetMatch "*featured*" }}
+  {{ with $resource }}
+    {{ $image := .Resize "192x" }}
+    <a class="aop-item-thumb" href="{{ $link }}" {{ $target | safeHTMLAttr }} tabindex="-1" aria-hidden="true">
+      <img src="{{ $image.RelPermalink }}" width="{{ div $image.Width 2 }}" height="{{ div $image.Height 2 }}" alt="" loading="lazy">
+    </a>
+  {{ end }}
+</article>

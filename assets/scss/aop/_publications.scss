@@ -1,0 +1,30 @@
+// Publication lists (li_compact override): bibliography rows with cover thumbnail and link buttons.
+.aop-item { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 28px; align-items: start; padding: 20px 0; border-top: 1px solid var(--rule); }
+.aop-item:first-of-type { border-top-color: var(--ink); }
+.aop-item-title { font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.35; margin: 0 0 6px; }
+.aop-item-title a { color: var(--ink); }
+.aop-item-summary { font-size: 15px; margin: 0 0 6px; }
+.aop-item-meta { font-size: 14.5px; color: var(--text); }
+.aop-item-meta .authors, .aop-item-meta .venue { display: block; }
+.aop-item-meta .authors a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.aop-item-meta .authors a:hover { text-decoration: underline; }
+.aop-item-meta .venue { margin-top: 2px; color: var(--muted); }
+.aop-item-meta .venue p { display: inline; margin: 0; }
+.aop-item-meta .venue em { color: var(--text); }
+.aop-item-meta .yr { font-family: var(--mono); font-size: 13px; }
+.pub-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pub-links .btn {
+  margin: 0 !important; font: 400 12px/1 var(--mono); color: var(--ink); background: none;
+  border: 1px solid var(--muted); border-radius: 3px; padding: 6px 9px;
+}
+.pub-links .btn:hover, .pub-links .btn:focus { background: var(--ink); color: #fff; border-color: var(--ink); }
+.pub-links .btn i { display: none; }
+.aop-item-thumb img { width: 96px; height: auto; max-height: 132px; object-fit: cover; object-position: top; display: block; border: 1px solid var(--rule); background: #fff; }
+
+// Citation-view lists (view = 4) get the same hairline rhythm.
+.pub-list-item { padding: 14px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+
+@media (max-width: 900px) {
+  .aop-item { grid-template-columns: minmax(0, 1fr) 64px; gap: 14px; }
+  .aop-item-thumb img { width: 64px; max-height: 88px; }
+}

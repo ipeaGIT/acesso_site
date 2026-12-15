@@ -1,0 +1,35 @@
+{{/* AOP Lab "Atlas" hero: headline + calls to action beside a hexagon accessibility map (aopdata).
+     Front matter: kicker, title, lede, [cta] url/label, [cta_alt] url/label,
+     [map] image, title (accessible description), caption, legend_low, legend_high, source,
+     origin_label, origin_note. The map image is static/img/maps/*.svg (built from aopdata). */}}
+{{ $page := .page }}
+{{ $p := $page.Params }}
+{{ $m := $p.map }}
+<div class="hero">
+  <div class="hero-text">
+    {{ with $p.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
+    <h1>{{ $page.Title | markdownify }}</h1>
+    {{ with $p.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+    <div class="cta">
+      {{ with $p.cta }}<a class="primary" href="{{ .url | relLangURL }}">{{ .label }}</a>{{ end }}
+      {{ with $p.cta_alt }}<a href="{{ .url | relLangURL }}">{{ .label }}</a>{{ end }}
+    </div>
+  </div>
+  <figure class="map">
+    <div class="map-frame">
+      <img src="{{ $m.image | relURL }}" width="1020" height="852" alt="{{ $m.title }}">
+      {{/* Origin annotation drawn over the image in the same coordinate system (viewBox -10 -10 1020 852). */}}
+      <svg class="map-note" viewBox="-10 -10 1020 852" aria-hidden="true" focusable="false">
+        <polygon points="491.3,265.2 478.3,272.7 465.3,265.2 465.3,250.2 478.3,242.7 491.3,250.2" fill="#F77F00" stroke="#FAF8F3" stroke-width="3"/>
+        <polyline points="0,48 300,48 466.3,247.7" fill="none" stroke="#003049" stroke-width="1.5"/>
+        <text class="note" x="0" y="18" font-size="28" paint-order="stroke" stroke="#FAF8F3" stroke-width="6">{{ $m.origin_label }}</text>
+        <text class="note-sub" x="0" y="40" font-size="21" paint-order="stroke" stroke="#FAF8F3" stroke-width="6">{{ $m.origin_note }}</text>
+      </svg>
+    </div>
+    <figcaption>
+      <span>{{ $m.caption }}</span>
+      <span class="legend" aria-hidden="true">{{ $m.legend_low }} <i style="background:#F1EDE4"></i><i style="background:#DCE3E6"></i><i style="background:#BFCBD1"></i><i style="background:#8FA5B1"></i><i style="background:#4D6D7E"></i><i style="background:#003049"></i> {{ $m.legend_high }}</span>
+      <span>{{ $m.source | markdownify }}</span>
+    </figcaption>
+  </figure>
+</div>

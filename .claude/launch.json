@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mockups",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "."],
+      "port": 8765
+    },
+    {
+      "name": "hugo",
+      "runtimeExecutable": "C:/Users/rafap/AppData/Roaming/Hugo/0.84.1/hugo.exe",
+      "runtimeArgs": ["server", "--port", "1313", "--bind", "127.0.0.1", "--baseURL", "http://localhost:1313/acessooportunidades/", "--disableFastRender"],
+      "port": 1313,
+      "url": "http://localhost:1313"
+    }
+  ]
+}

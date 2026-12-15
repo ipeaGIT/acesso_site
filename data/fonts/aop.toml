@@ -1,0 +1,7 @@
+# Fonts are loaded in layouts/partials/site_head.html (Google Fonts css2 API) until self-hosted.
+name = "AOP Atlas"
+google_fonts = ""
+heading_font = "Source Serif 4"
+body_font = "DM Sans"
+nav_font = "DM Sans"
+mono_font = "DM Mono"

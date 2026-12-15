@@ -1,0 +1,28 @@
+// Home: the hexagon accessibility map is the hero.
+.wg-aop-hero { padding: 12px 0 64px; }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.hero h1 { margin: 0; }
+.hero .lede { margin: 20px 0 26px; }
+.hero .cta { display: flex; gap: 26px; flex-wrap: wrap; font-size: 16px; }
+.hero .cta a { text-decoration-color: var(--ink); }
+.hero .cta a.primary { font-weight: 500; text-decoration-thickness: 2px; }
+
+figure.map { margin: 0; }
+figure.map .map-frame { position: relative; }
+figure.map .map-frame img { width: 100%; height: auto; display: block; }
+figure.map .map-note { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+figure.map .note { font-family: var(--sans); font-weight: 500; fill: var(--ink); }
+figure.map .note-sub { font-family: var(--mono); fill: var(--muted); }
+figure.map figcaption {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule);
+  font: 400 12.5px var(--mono); color: var(--muted);
+}
+figure.map figcaption p { margin: 0; font: inherit; }
+figure.map .legend { display: flex; align-items: center; gap: 3px; }
+figure.map .legend i { width: 22px; height: 9px; display: inline-block; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .wg-aop-hero { padding-top: 0; }
+}

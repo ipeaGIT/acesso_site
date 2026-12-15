@@ -1,0 +1,10 @@
+# AOP Lab "Atlas" theme. Brand tokens: R:/Dropbox/aop_logo/exports/tokens/palette.css
+name = "AOP Atlas"
+light = true
+primary = "#003049"
+menu_primary = "#FAF8F3"
+menu_text = "#003049"
+menu_text_active = "#003049"
+menu_title = "#003049"
+home_section_odd = "#FAF8F3"
+home_section_even = "#FAF8F3"

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AOP Lab — Lab de Acesso a Oportunidades · mockup Atlas</title>
+<link rel="icon" href="assets/aop-lab_mark-small_color.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/atlas.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="AOP Lab — página inicial">
+      <img class="lockup" src="assets/aop-lab_horizontal-pt_color.svg" width="260" height="81" alt="AOP Lab — Lab de Acesso a Oportunidades">
+      <img class="mark" src="assets/aop-lab_mark_color.svg" width="48" height="54" alt="AOP Lab">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#pesquisa">Pesquisa</a>
+      <a href="#mapa">Mapa</a>
+      <a href="software.html">Dados e software</a>
+      <a href="publicacoes.html">Publicações</a>
+      <a href="#projetos">Projetos</a>
+      <a href="equipe.html">Equipe</a>
+      <a class="search" href="#" aria-label="Buscar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <span class="lang"><b aria-current="true">PT</b> | <a href="#" hreflang="en" lang="en" style="text-decoration:none;color:inherit">EN</a></span>
+      <button class="menu-btn" type="button">Menu</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="mapa">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Prancha 01 · Fortaleza · 2019</p>
+        <h1>Um atlas do acesso às oportunidades nas cidades brasileiras</h1>
+        <p class="lede">Quantos empregos, escolas e serviços de saúde cada bairro alcança a pé, de bicicleta, de carro ou de transporte público — e quem fica de fora.</p>
+        <div class="cta">
+          <a class="primary" href="#">Abrir o mapa interativo</a>
+          <a href="software.html">Baixar os dados</a>
+        </div>
+        <div class="cities" role="group" aria-label="Cidade do mapa" data-toggle-group>
+          <button type="button" aria-pressed="true">Fortaleza</button>
+          <button type="button" aria-pressed="false">São Paulo</button>
+          <button type="button" aria-pressed="false">Rio de Janeiro</button>
+          <button type="button" aria-pressed="false">Belo Horizonte</button>
+          <button type="button" aria-pressed="false">Recife</button>
+          <button type="button" aria-pressed="false">+15 cidades</button>
+        </div>
+      </div>
+      <figure class="map">
+        <svg data-map="jobs" data-origin role="img" aria-labelledby="map-cap">
+          <title>Fortaleza, 2019: número de empregos acessíveis em até 60 minutos por transporte público, por hexágono. O acesso é maior no Centro e diminui em direção às periferias sul e oeste.</title>
+        </svg>
+        <figcaption id="map-cap">
+          <span>Empregos acessíveis em 60 min · transporte público, pico da manhã</span>
+          <span class="legend" aria-hidden="true">menos <i style="background:#F1EDE4"></i><i style="background:#DCE3E6"></i><i style="background:#BFCBD1"></i><i style="background:#8FA5B1"></i><i style="background:#4D6D7E"></i><i style="background:#003049"></i> mais</span>
+          <span>Fonte: aopdata (Ipea) · <a href="#">ver tabela</a></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img class="mark" src="assets/aop-lab_mark_color.svg" width="56" height="63" alt="AOP Lab">
+    <div class="cols">
+      <div><span>Laboratório</span><a href="#">Sobre</a><a href="equipe.html">Equipe</a><a href="#">Contato</a></div>
+      <div><span>Recursos</span><a href="software.html">Software</a><a href="#">Dados</a><a href="publicacoes.html">Publicações</a></div>
+      <div><span>Siga</span><a href="#">GitHub</a><a href="#">Bluesky</a><a href="#">YouTube</a></div>
+    </div>
+    <div class="inst"><img src="../../static/img/logos/logoipea_azul.png" alt="Ipea — Instituto de Pesquisa Econômica Aplicada">Conteúdo sob licença CC BY 4.0</div>
+  </div>
+</footer>
+
+<script src="assets/fortaleza.js"></script>
+<script src="assets/atlas.js"></script>
+</body>
+</html>

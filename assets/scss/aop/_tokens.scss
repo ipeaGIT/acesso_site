@@ -1,0 +1,20 @@
+// Brand tokens (verbatim from exports/tokens/palette.css) + semantic tokens for light surfaces.
+:root {
+  --aop-navy: #003049; --aop-orange: #F77F00; --aop-dark: #001D2C; --aop-slate: #4D6D7E;
+  --aop-orange-light: #FFB060; --aop-mist: #BFCBD1;
+  --aop-teal: #155E66; --aop-amber: #F2A541;
+
+  --paper: #FAF8F3;   // page
+  --raised: #FFFFFF;
+  --ink: #003049;     // headings, nav, links (13.0:1 on paper)
+  --text: #1B2A33;    // body (13.9:1)
+  --muted: #4D6D7E;   // meta, captions, control borders (5.2:1)
+  --rule: #BFCBD1;    // decorative hairlines only
+
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --nav-h: 112px; --nav-h-compact: 72px;
+  --gutter: clamp(20px, 5vw, 64px); --max: 1240px;
+}

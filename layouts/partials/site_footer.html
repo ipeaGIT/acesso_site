@@ -1,0 +1,30 @@
+{{/* AOP Lab "Atlas" footer: light paper, hairline rule, colour mark, Ipea logo. */}}
+{{ $is_pt := eq site.Language.Lang "pt" }}
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="footer-mark" href="{{ "/" | relLangURL }}" aria-label="AOP Lab"><img src="{{ "img/brand/aop-lab_mark_color.svg" | relURL }}" width="56" height="63" alt=""></a>
+    <div class="cols">
+      <div>
+        <span>{{ cond $is_pt "Laboratório" "Lab" }}</span>
+        <a href="{{ "sobre/" | relLangURL }}">{{ cond $is_pt "Sobre" "About" }}</a>
+        <a href="{{ "equipe/" | relLangURL }}">{{ cond $is_pt "Equipe" "Team" }}</a>
+        <a href="{{ "projetos/" | relLangURL }}">{{ cond $is_pt "Projetos" "Projects" }}</a>
+      </div>
+      <div>
+        <span>{{ cond $is_pt "Recursos" "Resources" }}</span>
+        <a href="{{ "dados/" | relLangURL }}">{{ cond $is_pt "Dados" "Data" }}</a>
+        <a href="{{ "software/" | relLangURL }}">Software</a>
+        <a href="{{ "publicacoes/" | relLangURL }}">{{ cond $is_pt "Publicações" "Publications" }}</a>
+      </div>
+      <div>
+        <span>{{ cond $is_pt "Ipea nas redes" "Ipea online" }}</span>
+        <a href="https://www.facebook.com/ipeaonline" rel="noopener">Facebook</a>
+        <a href="https://twitter.com/ipeaonline" rel="noopener">Twitter</a>
+        <a href="https://www.youtube.com/user/agenciaipea" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="inst">
+      <a href="https://www.ipea.gov.br/portal/" rel="noopener"><img src="{{ (cond $is_pt "img/logos/logoipea_azul.png" "img/logos/logoipea_azul_en.png") | relURL }}" alt="Ipea — Instituto de Pesquisa Econômica Aplicada"></a>
+    </div>
+  </div>
+</footer>
