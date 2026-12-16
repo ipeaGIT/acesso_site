@@ -9358,30 +9358,260 @@ figure.map .legend i {
   color: var(--muted);
   font-size: 14px; }
 
-#software_aopdata_R, [id^="software_"] {
-  padding: 36px 0; }
+.wg-aop-software-index .details-head {
+  margin-top: 64px; }
 
-[id^="software_"] .section-heading h1 img {
-  width: 150px !important;
+.wg-aop-software-index .details-head h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 30px); }
+
+section[id^="software_"] {
+  padding: 0 !important;
+  border-top: 0 !important; }
+
+section[id^="software_"][hidden] {
+  display: none; }
+
+section[id^="software_"] > .container {
+  max-width: var(--max);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter); }
+
+section[id^="software_"] .row {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: 28px;
+  margin: 0;
+  padding: 26px 0;
+  border-top: 1px solid var(--rule); }
+
+section[id^="software_"] .row > [class*="col-"] {
+  max-width: none;
+  flex: none;
+  width: auto;
+  padding: 0; }
+
+section[id^="software_"] .section-heading h1 {
+  margin: 0;
+  line-height: 0; }
+
+section[id^="software_"] .section-heading h1 img {
+  width: 144px !important;
   height: auto; }
 
-[id^="software_"] h2 {
-  font-size: 24px;
-  margin-top: 0; }
+section[id^="software_"] h2 {
+  font: 400 22px/1.3 var(--serif);
+  color: var(--ink);
+  margin: 0 0 12px; }
 
-[id^="software_"] h2 strong {
-  font-family: var(--mono);
-  font-weight: 500; }
+section[id^="software_"] h2 strong {
+  font: 500 20px var(--mono); }
 
-[id^="software_"] table {
-  margin: 10px 0 14px; }
-
-[id^="software_"] table th {
-  padding: 0 6px 0 0;
+section[id^="software_"] table {
+  display: block;
+  margin: 0 0 16px;
   border: 0; }
+
+section[id^="software_"] table thead, section[id^="software_"] table tr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px; }
+
+section[id^="software_"] table tbody {
+  display: none; }
+
+section[id^="software_"] table th {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none; }
+
+section[id^="software_"] table th:empty {
+  display: none; }
+
+section[id^="software_"] table img {
+  height: 20px;
+  width: auto;
+  display: block; }
+
+section[id^="software_"] p {
+  font-size: 15px;
+  color: var(--text);
+  margin: 0 0 8px;
+  max-width: 75ch; }
+
+section[id^="software_"] p:has(> strong:only-child) {
+  font: 400 12.5px var(--mono);
+  letter-spacing: .02em;
+  color: var(--muted);
+  margin: 0 0 4px; }
+
+section[id^="software_"] p > strong:only-child {
+  font-weight: 400; }
+
+section[id^="software_"] a {
+  overflow-wrap: anywhere; }
 
 .shiny-app-frame iframe {
   top: var(--nav-h-compact) !important; }
+
+.page-head {
+  padding: 28px 0 36px; }
+
+.page-head .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end; }
+
+.page-head h1 {
+  margin: 0; }
+
+.page-head .lede {
+  margin: 0;
+  max-width: 52ch; }
+
+.page-head + .js-widget-page + .home-section, .page-head ~ .home-section:first-of-type {
+  padding-top: 0; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 15px;
+  padding: 16px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 8px;
+  align-items: center; }
+
+.filters button {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--ink);
+  cursor: pointer;
+  border-bottom: 2px solid transparent; }
+
+.filters button:hover {
+  border-bottom-color: var(--rule); }
+
+.filters button[aria-pressed="true"] {
+  border-bottom-color: var(--ink);
+  font-weight: 500; }
+
+.filters .count {
+  margin-left: auto;
+  font: 400 12.5px var(--mono);
+  color: var(--muted); }
+
+.index {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  margin-top: 8px; }
+
+.index th {
+  text-align: left;
+  font: 400 12px var(--mono);
+  color: var(--muted);
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--ink); }
+
+.index td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle; }
+
+.index tr[hidden] {
+  display: none; }
+
+.index .pkg {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 15px var(--mono);
+  color: var(--ink);
+  white-space: nowrap; }
+
+.index .pkg .sticker {
+  display: block;
+  flex: none;
+  line-height: 0; }
+
+.index .pkg img {
+  width: 80px;
+  height: auto; }
+
+.index .pkg .sticker-blank {
+  display: inline-block;
+  width: 80px;
+  height: 92px; }
+
+.index .lang-col {
+  font: 400 12.5px var(--mono);
+  color: var(--muted);
+  white-space: nowrap; }
+
+.index th.lang-col {
+  font-size: 12px; }
+
+.index .pkg-name {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px; }
+
+.index .pkg-name:hover {
+  text-decoration-color: currentColor; }
+
+.index .shields {
+  white-space: nowrap; }
+
+.index .shields a {
+  display: block;
+  width: max-content; }
+
+.index .shields a + a {
+  margin-top: 4px; }
+
+.index .shields img {
+  height: 20px;
+  width: auto;
+  display: block; }
+
+.index tr.featured .pkg {
+  color: var(--aop-teal); }
+
+.wg-aop-software-index {
+  padding-bottom: 24px; }
+
+@media (max-width: 900px) {
+  .page-head .wrap {
+    grid-template-columns: minmax(0, 1fr); }
+  .filters .count {
+    margin-left: 0;
+    width: 100%; }
+  .index .lang-col, .index .links-col, .index .shields {
+    display: none; }
+  .index .pkg {
+    white-space: normal; }
+  .index td.desc {
+    font-size: 14px; }
+  section[id^="software_"] .row {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 16px; }
+  section[id^="software_"] .section-heading h1 img {
+    width: 80px !important; }
+  .index .pkg img, .index .pkg .sticker-blank {
+    width: 56px;
+    height: auto; } }
+
+.aop-software table.index {
+  display: table;
+  width: 100% !important;
+  max-width: none; }
 
 .aop-item {
   display: grid;
@@ -9416,9 +9646,13 @@ figure.map .legend i {
   display: block; }
 
 .aop-item-meta .authors a {
-  color: var(--ink);
-  font-weight: 600;
+  color: inherit;
+  font-weight: 400;
   text-decoration: none; }
+
+.aop-item-meta .authors .member a {
+  color: var(--ink);
+  font-weight: 600; }
 
 .aop-item-meta .authors a:hover {
   text-decoration: underline; }
@@ -9484,6 +9718,37 @@ figure.map .legend i {
     width: 64px;
     max-height: 88px; } }
 
+.aop-biblio .year-group {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 20px;
+  padding-top: 26px; }
+
+.aop-biblio .year-group[hidden], .aop-biblio .biblio-row[hidden] {
+  display: none; }
+
+.aop-biblio .year-group > h2 {
+  font: 400 28px var(--mono);
+  color: var(--ink);
+  position: sticky;
+  top: calc(var(--nav-h-compact) + 16px);
+  align-self: start;
+  margin: 0; }
+
+.aop-biblio .biblio-row .aop-item {
+  border-top-color: var(--rule); }
+
+.aop-biblio .year-items > .biblio-row:first-child .aop-item {
+  border-top-color: var(--ink); }
+
+@media (max-width: 900px) {
+  .aop-biblio .year-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0; }
+  .aop-biblio .year-group > h2 {
+    position: static;
+    font-size: 22px; } }
+
 .people-widget h2.mb-4 {
   font-size: clamp(24px, 2.4vw, 30px);
   margin-top: 24px;
@@ -9528,6 +9793,49 @@ figure.map .legend i {
   .people-person .portrait {
     width: 132px;
     height: 132px; } }
+
+.people-widget {
+  justify-content: flex-start !important; }
+
+.people-group-head {
+  text-align: left;
+  margin-top: 28px; }
+
+.people-group-head::before {
+  content: "";
+  display: block;
+  border-top: 1px solid var(--ink);
+  margin-bottom: 18px; }
+
+.people-group-head .kicker {
+  margin-bottom: 6px; }
+
+.people-widget .people-group-head h2.mb-4 {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0; }
+
+.people-widget > .people-group-head:first-child {
+  margin-top: 0; }
+
+.aop-alumni ul {
+  columns: 3;
+  column-gap: 40px;
+  list-style: none;
+  padding: 0;
+  font-size: 15px; }
+
+.aop-alumni li {
+  padding: 6px 0;
+  border-top: 1px solid var(--rule);
+  break-inside: avoid; }
+
+.aop-alumni .section-heading h1, .aop-partners .section-heading h1 {
+  font-size: clamp(24px, 2.4vw, 30px); }
+
+@media (max-width: 900px) {
+  .aop-alumni ul {
+    columns: 1; } }
 
 .site-footer {
   background: transparent;

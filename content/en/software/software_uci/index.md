@@ -9,6 +9,7 @@ authors:
 - admin
 
 date: "2020-01-20"
+weight: 170  # order on the software page; matches data/software.yaml
 
 
 doi: ""

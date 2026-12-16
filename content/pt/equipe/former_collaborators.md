@@ -47,7 +47,7 @@ padding = ["30px", "0", "30px", "0"]
 css_style = ""
 
 # CSS class.
-css_class = ""
+css_class = "aop-alumni"
 
 +++
 

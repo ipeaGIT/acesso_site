@@ -1,0 +1,12 @@
+{{- define "main" -}}
+{{/* AOP Lab "Atlas": optional page head (front matter: kicker, lede) above the page-builder sections. */}}
+{{ with .Params.kicker }}
+<header class="page-head">
+  <div class="wrap">
+    <div><p class="kicker">{{ . }}</p><h1>{{ $.Title }}</h1></div>
+    {{ with $.Params.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+  </div>
+</header>
+{{ end }}
+{{ partial "widget_page.html" . }}
+{{- end -}}

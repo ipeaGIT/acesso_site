@@ -1,0 +1,25 @@
+{{/* AOP Lab override: author list where only lab members (authors with a profile name) are bold.
+     Everyone keeps the link to their author page, as before. */}}
+{{ $taxonomy := "authors" }}
+{{/* Member keys: "first last" (lower case) of every author profile with a name. */}}
+{{ $members := slice }}
+{{ range where site.Pages "Section" "authors" }}
+  {{ with .Params.name }}{{ $w := split (lower .) " " }}{{ $members = $members | append (printf "%s %s" (index $w 0) (index $w (sub (len $w) 1))) }}{{ end }}
+{{ end }}
+{{ with .Param $taxonomy }}
+  {{ $link_authors := site.Params.link_authors | default true }}
+  {{ range $index, $value := . }}
+    {{- $profile_page := site.GetPage (printf "/%s/%s" $taxonomy (. | anchorize)) -}}
+    {{- $name := $profile_page.Params.name | default ($value|markdownify) -}}
+    {{- $w := split (lower (plainify $name)) " " -}}
+    {{- $member := in $members (printf "%s %s" (index $w 0) (index $w (sub (len $w) 1))) -}}
+    {{- if gt $index 0 }}, {{ end -}}
+    <span{{ if $member }} class="member"{{ end }}>
+      {{- if and $profile_page $link_authors -}}
+        <a href="{{$profile_page.RelPermalink}}">{{$name}}</a>
+      {{- else -}}
+        {{$name}}
+      {{- end -}}
+    </span>
+  {{- end -}}
+{{ end }}

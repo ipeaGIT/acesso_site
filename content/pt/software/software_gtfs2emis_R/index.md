@@ -12,6 +12,7 @@ authors:
 - Pedro R. Andrade
 
 date: "2021-01-02"
+weight: 80  # order on the software page; matches data/software.yaml
 
 
 doi: ""

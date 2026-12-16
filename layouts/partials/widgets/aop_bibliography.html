@@ -1,0 +1,36 @@
+{{/* AOP Lab "Atlas" bibliography: every publication of the current language, grouped by year (newest first),
+     with type filters. Each row is li_compact (cover thumbnail + PDF/Cite/Code/Data/DOI buttons).
+     Front matter: [[filters]] label + types (publication_types codes); count_label. */}}
+{{ $page := .page }}
+{{ $pubs := slice }}
+{{ range (where site.RegularPages "Type" "publication").ByDate.Reverse }}
+  {{ if not (in (.Params.publication_types | default slice) "0") }}{{ $pubs = $pubs | append . }}{{ end }}
+{{ end }}
+{{ $years := slice }}
+{{ range $pubs }}{{ $years = $years | append (.Date.Format "2006") }}{{ end }}
+{{ $years = uniq $years }}
+
+<div class="aop-biblio" data-aop-filter>
+  <div class="filters" role="group" aria-label="{{ $page.Params.filter_label | default "Filtrar" }}">
+    {{ range $i, $f := $page.Params.filters }}
+      <button type="button" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-types="{{ delimit ($f.types | default slice) " " }}">{{ $f.label }}</button>
+    {{ end }}
+    <span class="count">{{ len $pubs }} {{ $page.Params.count_label }} · {{ index $years (sub (len $years) 1) }}–{{ index $years 0 }}</span>
+  </div>
+
+  {{ range $years }}
+    {{ $yr := . }}
+    <section class="year-group" data-year="{{ $yr }}">
+      <h2>{{ $yr }}</h2>
+      <div class="year-items">
+        {{ range $pubs }}
+          {{ if eq (.Date.Format "2006") $yr }}
+            <div class="biblio-row" data-types="{{ delimit (.Params.publication_types | default (slice "0")) " " }}">
+              {{ partial "li_compact" . }}
+            </div>
+          {{ end }}
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+</div>

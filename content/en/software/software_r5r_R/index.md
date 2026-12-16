@@ -13,6 +13,7 @@ authors:
 - Matthew Wigginton Conway
 
 date: "2021-12-15"
+weight: 20  # order on the software page; matches data/software.yaml
 
 
 doi: https://doi.org/10.32866/001c.21262

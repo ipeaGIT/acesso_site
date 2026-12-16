@@ -11,6 +11,7 @@ authors:
 - Daniel Herszenhut
 
 date: "2021-11-15"
+weight: 10  # order on the software page; matches data/software.yaml
 
 
 doi: ""

@@ -47,7 +47,7 @@ padding = ["30px", "0", "30px", "0"]
 css_style = ""
 
 # CSS class.
-css_class = ""
+css_class = "aop-partners"
 
 #<p align="center">
 #<a href="https://itdpbrasil.org/"><img align="center" #src="/acessooportunidades/img/parceiros/logo_itdp.png" width="250"></a><a #href="https://www.fnp.org.br/"><img align="center" src="/acessooportunidades/img/parceiros/logo_fnp.png" #width="250"></a> <a href="https://www.mdr.gov.br/"><img align="center" #src="/acessooportunidades/img/parceiros/logo_mdr_square.png" width="250"></a>

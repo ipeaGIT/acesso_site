@@ -12,6 +12,11 @@ weight = 10
                  "Equipe",
                  "Colaboradores"]
 
+[content.group_titles]
+  Coordenador = "Coordenação"
+  Equipe = "Equipe do laboratório"
+  Colaboradores = "Rede de colaboradores"
+
 [design]
   # Show user's social networking links? (true/false)
   show_social = false

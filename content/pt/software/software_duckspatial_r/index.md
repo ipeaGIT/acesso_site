@@ -11,6 +11,7 @@ authors:
 - Egor Kotov
 
 date: "2020-01-29"
+weight: 150  # order on the software page; matches data/software.yaml
 
 
 doi: ""

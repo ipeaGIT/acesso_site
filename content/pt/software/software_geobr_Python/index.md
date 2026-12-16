@@ -12,6 +12,7 @@ authors:
 - Bernardo Furtado
 
 date: "2020-01-29"
+weight: 100  # order on the software page; matches data/software.yaml
 
 
 doi: ""

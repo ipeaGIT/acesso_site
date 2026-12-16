@@ -6,7 +6,8 @@
 .aop-item-summary { font-size: 15px; margin: 0 0 6px; }
 .aop-item-meta { font-size: 14.5px; color: var(--text); }
 .aop-item-meta .authors, .aop-item-meta .venue { display: block; }
-.aop-item-meta .authors a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.aop-item-meta .authors a { color: inherit; font-weight: 400; text-decoration: none; }
+.aop-item-meta .authors .member a { color: var(--ink); font-weight: 600; }
 .aop-item-meta .authors a:hover { text-decoration: underline; }
 .aop-item-meta .venue { margin-top: 2px; color: var(--muted); }
 .aop-item-meta .venue p { display: inline; margin: 0; }
@@ -27,4 +28,15 @@
 @media (max-width: 900px) {
   .aop-item { grid-template-columns: minmax(0, 1fr) 64px; gap: 14px; }
   .aop-item-thumb img { width: 64px; max-height: 88px; }
+}
+
+// Bibliography widget: year column (sticky) + rows.
+.aop-biblio .year-group { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px; padding-top: 26px; }
+.aop-biblio .year-group[hidden], .aop-biblio .biblio-row[hidden] { display: none; }
+.aop-biblio .year-group > h2 { font: 400 28px var(--mono); color: var(--ink); position: sticky; top: calc(var(--nav-h-compact) + 16px); align-self: start; margin: 0; }
+.aop-biblio .biblio-row .aop-item { border-top-color: var(--rule); }
+.aop-biblio .year-items > .biblio-row:first-child .aop-item { border-top-color: var(--ink); }
+@media (max-width: 900px) {
+  .aop-biblio .year-group { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .aop-biblio .year-group > h2 { position: static; font-size: 22px; }
 }

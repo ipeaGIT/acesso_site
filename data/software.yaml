@@ -1,0 +1,169 @@
+# AOP Lab software index (Atlas redesign). One row per package; `sections` are the ids of the
+# package sections further down the software page (content/<lang>/software/software_*).
+# repo_py: separate Python repository, when there is one (gets its own shield).
+# site: package website (the name links here). cran / pypi: package names for the download-count shields.
+# theme: access | gtfs | brdata | spatial (rows are listed in this order; aopdata stays first as the featured row)
+- name: aopdata
+  sticker: aopdata1_logo.png
+  lang: R · Python
+  theme: brdata
+  featured: true
+  repo: https://github.com/ipea/aopdata
+  site: https://ipea.github.io/aopdata/
+  cran: aopdata
+  sections: [software_aopdata_R]
+  pt: Dados de acesso a oportunidades, uso do solo e população por hexágono H3
+  en: Access to opportunities, land use and population data by H3 hexagon
+- name: r5r
+  sticker: r5r_logo.png
+  lang: R
+  theme: access
+  repo: https://github.com/ipea/r5r
+  site: https://ipea.github.io/r5r/
+  cran: r5r
+  sections: [software_r5r_R]
+  pt: Roteamento multimodal rápido e realista com o motor R⁵
+  en: Rapid, realistic multimodal routing with the R⁵ engine
+- name: r5py
+  sticker: r5py_logo.svg
+  lang: Python
+  theme: access
+  repo: https://github.com/r5py/r5py
+  site: https://r5py.readthedocs.io/
+  pypi: r5py
+  sections: [software_r5py_Python]
+  pt: Roteamento multimodal em Python, baseado no R⁵
+  en: Multimodal routing in Python, built on R⁵
+- name: accessibility
+  sticker: accessibility_logo.png
+  lang: R
+  theme: access
+  repo: https://github.com/ipea/accessibility
+  site: https://ipea.github.io/accessibility/
+  cran: accessibility
+  sections: [software_accessibility]
+  pt: Medidas de acessibilidade e de desigualdade de acesso
+  en: Accessibility and access-inequality measures
+- name: gtfstools
+  sticker: gtfstools_logo.png
+  lang: R
+  theme: gtfs
+  repo: https://github.com/ipea/gtfstools
+  site: https://ipea.github.io/gtfstools/
+  cran: gtfstools
+  sections: [software_gtfstools]
+  pt: Edição e análise de dados GTFS de transporte público
+  en: Editing and analysing public transport GTFS data
+- name: gtfsio
+  sticker: gtfsio_logo.png
+  lang: R
+  theme: gtfs
+  repo: https://github.com/r-transit/gtfsio
+  site: https://r-transit.github.io/gtfsio/
+  cran: gtfsio
+  sections: [software_gtfsio]
+  pt: Leitura e escrita rápidas de arquivos GTFS
+  en: Fast reading and writing of GTFS files
+- name: gtfs2gps
+  sticker: gtfs2gps_logo.png
+  lang: R
+  theme: gtfs
+  repo: https://github.com/ipea/gtfs2gps
+  site: https://ipea.github.io/gtfs2gps/
+  cran: gtfs2gps
+  sections: [software_gtfs2gps_R]
+  pt: Converte GTFS em trajetórias GPS simuladas
+  en: Converts GTFS into simulated GPS trajectories
+- name: gtfs2emis
+  sticker: gtfs2emis_logo.png
+  lang: R
+  theme: gtfs
+  repo: https://github.com/ipea/gtfs2emis
+  site: https://ipea.github.io/gtfs2emis/
+  cran: gtfs2emis
+  sections: [software_gtfs2emis_R]
+  pt: Estimativa de emissões do transporte público a partir de GTFS
+  en: Public transport emission estimates from GTFS
+- name: geobr
+  sticker: geobr_logo_b.png
+  lang: R · Python
+  theme: brdata
+  repo: https://github.com/ipea/geobr
+  site: https://ipea.github.io/geobr/
+  cran: geobr
+  pypi: geobr
+  sections: [software_geobr_R, software_geobr_Python]
+  pt: Malhas territoriais oficiais do Brasil
+  en: Official spatial data sets of Brazil
+- name: censobr
+  sticker: censobr_logo.png
+  lang: R
+  theme: brdata
+  repo: https://github.com/ipea/censobr
+  site: https://ipea.github.io/censobr/
+  cran: censobr
+  sections: [software_censobr_R]
+  pt: Dados dos Censos Demográficos brasileiros
+  en: Brazilian Population Census data
+- name: geocodebr
+  sticker: geocodebr_logo.png
+  lang: R
+  theme: brdata
+  repo: https://github.com/ipea/geocodebr
+  site: https://ipea.github.io/geocodebr/
+  cran: geocodebr
+  sections: [software_geocodebr_R]
+  pt: Geolocalização de endereços brasileiros
+  en: Geocoding of Brazilian addresses
+- name: enderecobr
+  sticker: enderecobr_logo.svg
+  lang: R · Python
+  theme: brdata
+  repo: https://github.com/ipea/enderecobr
+  repo_py: https://github.com/ipea/enderecobr_rs
+  site: https://ipea.github.io/enderecobr/
+  cran: enderecobr
+  pypi: enderecobr
+  sections: [software_enderecobr]
+  pt: Padronização de endereços brasileiros
+  en: Standardisation of Brazilian addresses
+- name: flightsbr
+  sticker: flightsbr_logo.png
+  lang: R
+  theme: brdata
+  repo: https://github.com/ipea/flightsbr
+  site: https://ipea.github.io/flightsbr/
+  cran: flightsbr
+  sections: [software_flightsbr]
+  pt: Dados de voos e aeroportos do Brasil (ANAC)
+  en: Flight and airport data from Brazil (ANAC)
+- name: duckspatial
+  sticker: duckspatial_logo.png
+  lang: R
+  theme: spatial
+  repo: https://github.com/Cidree/duckspatial
+  site: https://cidree.github.io/duckspatial/
+  cran: duckspatial
+  sections: [software_duckspatial_r]
+  pt: Operações espaciais rápidas com DuckDB
+  en: Fast spatial operations with DuckDB
+- name: duckh3
+  sticker: duckh3_logo.png
+  lang: R
+  theme: spatial
+  repo: https://github.com/Cidree/duckh3
+  site: https://cidree.github.io/duckh3/
+  cran: duckh3
+  sections: [software_duckh3]
+  pt: Grade hexagonal H3 em grandes bases de dados com DuckDB
+  en: H3 hexagonal grids on large data sets with DuckDB
+- name: uci
+  sticker: uci_logo.png
+  lang: R
+  theme: spatial
+  repo: https://github.com/ipea/uci
+  site: https://ipea.github.io/uci/
+  cran: uci
+  sections: [software_uci]
+  pt: Índice de centralidade urbana (Urban Centrality Index)
+  en: Urban Centrality Index

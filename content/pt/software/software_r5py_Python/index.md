@@ -13,6 +13,7 @@ authors:
 - Henrikki Tenkanen
 
 date: "2021-12-14"
+weight: 30  # order on the software page; matches data/software.yaml
 
 
 doi: 10.5281/zenodo.7060438

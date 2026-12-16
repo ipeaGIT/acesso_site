@@ -24,8 +24,11 @@
   {{ $query := where (where site.Pages "Section" "authors") ".Params.user_groups" "intersect" (slice .) }}
 
   {{if $query}}
-  <div class="col-md-12">
-    <h2 class="mb-4">{{ . | markdownify }}</h2>
+  {{/* AOP Lab: group head = mono kicker + serif title; titles from [content.group_titles] (optional). */}}
+  {{ $title := index ($page.Params.content.group_titles | default dict) . | default . }}
+  <div class="col-md-12 people-group-head">
+    <p class="kicker">{{ . | markdownify }}</p>
+    <h2 class="mb-4">{{ $title | markdownify }}</h2>
   </div>
   {{end}}
 

@@ -1,0 +1,51 @@
+{{/* AOP Lab "Atlas" software index: one hairline row per package (data/software.yaml), with theme
+     filters. The package name links to its website; the sticker jumps to its full section further
+     down the same page. */}}
+{{ $page := .page }}
+{{ $lang := site.Language.Lang }}
+{{ $is_pt := eq $lang "pt" }}
+{{ $pkgs := site.Data.software }}
+<div class="aop-software" data-aop-filter>
+  <div class="filters" role="group" aria-label="{{ $page.Params.filter_label }}">
+    {{ range $i, $f := $page.Params.filters }}
+      <button type="button" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-types="{{ delimit ($f.types | default slice) " " }}">{{ $f.label }}</button>
+    {{ end }}
+    <span class="count">{{ len $pkgs }} {{ $page.Params.count_label }}</span>
+  </div>
+  <table class="index">
+    <thead><tr>
+      <th scope="col">{{ cond $is_pt "Pacote" "Package" }}</th>
+      <th scope="col">{{ cond $is_pt "O que faz" "What it does" }}</th>
+      <th scope="col" class="lang-col">{{ cond $is_pt "Linguagem" "Language" }}</th>
+      <th scope="col" class="links-col">{{ cond $is_pt "Repositório" "Repository" }}</th>
+      <th scope="col" class="links-col">Downloads</th>
+    </tr></thead>
+    <tbody>
+    {{ range $pkgs }}
+      <tr data-types="{{ .theme }}" data-sections="{{ delimit (.sections | default slice) " " }}"{{ if .featured }} class="featured"{{ end }}>
+        <td><span class="pkg">
+          {{- $sticker := cond (isset . "sticker") (printf "<img src=\"%s\" alt=\"\" width=\"80\" height=\"92\" loading=\"lazy\">" (printf "img/package_logo/%s" .sticker | relURL)) "<span class=\"sticker-blank\" aria-hidden=\"true\"></span>" -}}
+          {{- with .sections }}<a class="sticker" href="#{{ index . 0 }}" title="{{ cond $is_pt "Detalhes" "Details" }}">{{ $sticker | safeHTML }}</a>{{ else }}<span class="sticker">{{ $sticker | safeHTML }}</span>{{ end -}}
+          <a class="pkg-name" href="{{ .site | default .repo }}" rel="noopener">{{ .name }}</a>
+        </span></td>
+        <td class="desc">{{ index . $lang }}</td>
+        <td class="lang-col">{{ .lang }}</td>
+        <td class="shields">
+          {{- if .repo_py }}
+          <a href="{{ .repo }}" rel="noopener"><img src="https://img.shields.io/badge/GitHub-R-orange" alt="GitHub (R): {{ .name }}" height="20" loading="lazy"></a>
+          <a href="{{ .repo_py }}" rel="noopener"><img src="https://img.shields.io/badge/GitHub-Python-orange" alt="GitHub (Python): {{ .name }}" height="20" loading="lazy"></a>
+          {{- else }}<a href="{{ .repo }}" rel="noopener"><img src="https://img.shields.io/badge/GitHub-code-orange" alt="GitHub: {{ .name }}" height="20" loading="lazy"></a>{{ end -}}
+        </td>
+        <td class="shields">
+          {{- with .cran }}<a href="https://CRAN.R-project.org/package={{ . }}" rel="noopener"><img src="https://cranlogs.r-pkg.org/badges/grand-total/{{ . }}?color=blue" alt="{{ cond $is_pt "Downloads no CRAN" "CRAN downloads" }}: {{ . }}" height="20" loading="lazy"></a>{{ end }}
+          {{- with .pypi }}<a href="https://pepy.tech/project/{{ . }}" rel="noopener"><img src="https://pepy.tech/badge/{{ . }}" alt="{{ cond $is_pt "Downloads no PyPI" "PyPI downloads" }}: {{ . }}" height="20" loading="lazy"></a>{{ end -}}
+        </td>
+      </tr>
+    {{ end }}
+    </tbody>
+  </table>
+  <div class="details-head">
+    <p class="kicker">{{ cond $is_pt "Detalhes" "Details" }}</p>
+    <h2>{{ cond $is_pt "Pacotes, versões e como citar" "Packages, versions and how to cite" }}</h2>
+  </div>
+</div>
