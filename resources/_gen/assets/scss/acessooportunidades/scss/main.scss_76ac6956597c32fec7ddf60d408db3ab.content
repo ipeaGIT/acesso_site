@@ -9277,12 +9277,62 @@ figure.map {
   margin: 0; }
 
 figure.map .map-frame {
-  position: relative; }
+  position: relative;
+  aspect-ratio: 1020 / 852; }
 
-figure.map .map-frame img {
+figure.map .map-frame > img, figure.map .map-frame > svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block; }
+
+.map-layer {
+  transition: opacity .5s ease; }
+
+.map-layer.is-out {
+  opacity: 0; }
+
+.map-layer [class^="r"] {
+  opacity: 0;
+  transition: opacity 0.45s ease calc(var(--ring) * 55ms); }
+
+.map-layer.is-in [class^="r"] {
+  opacity: 1; }
+
+figure.map .map-note {
+  opacity: 0;
+  transition: opacity .4s ease; }
+
+figure.map .map-note.is-shown {
+  opacity: 1; }
+
+.kicker[data-hero-kicker] {
+  transition: opacity .35s ease; }
+
+.kicker.is-swapping {
+  opacity: 0; }
+
+figure.map .map-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px; }
+
+.map-pause {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  cursor: pointer;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 1px 10px; }
+
+.map-pause:hover {
+  border-color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .map-layer, .map-layer [class^="r"], figure.map .map-note, .kicker[data-hero-kicker] {
+    transition: none; } }
 
 figure.map .map-note {
   position: absolute;

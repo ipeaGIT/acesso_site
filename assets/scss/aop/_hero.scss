@@ -8,8 +8,28 @@
 .hero .cta a.primary { font-weight: 500; text-decoration-thickness: 2px; }
 
 figure.map { margin: 0; }
-figure.map .map-frame { position: relative; }
-figure.map .map-frame img { width: 100%; height: auto; display: block; }
+figure.map .map-frame { position: relative; aspect-ratio: 1020 / 852; }
+figure.map .map-frame > img, figure.map .map-frame > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+// City rotation (js/aop.js). Each map layer is one city; its g.r0..g.r23 are rings of hexagons by
+// distance from the peak-access hex, so they fade in one after another: the ripple.
+.map-layer { transition: opacity .5s ease; }
+.map-layer.is-out { opacity: 0; }
+.map-layer [class^="r"] { opacity: 0; transition: opacity .45s ease calc(var(--ring) * 55ms); }
+.map-layer.is-in [class^="r"] { opacity: 1; }
+figure.map .map-note { opacity: 0; transition: opacity .4s ease; }
+figure.map .map-note.is-shown { opacity: 1; }
+.kicker[data-hero-kicker] { transition: opacity .35s ease; }
+.kicker.is-swapping { opacity: 0; }
+figure.map .map-source { display: inline-flex; align-items: center; gap: 12px; }
+.map-pause {
+  font: inherit; color: var(--ink); background: none; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 999px; padding: 1px 10px;
+}
+.map-pause:hover { border-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .map-layer, .map-layer [class^="r"], figure.map .map-note, .kicker[data-hero-kicker] { transition: none; }
+}
 figure.map .map-note { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 figure.map .note { font-family: var(--sans); font-weight: 500; fill: var(--ink); }
 figure.map .note-sub { font-family: var(--mono); fill: var(--muted); }

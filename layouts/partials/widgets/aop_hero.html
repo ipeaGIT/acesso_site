@@ -1,13 +1,25 @@
 {{/* AOP Lab "Atlas" hero: headline + calls to action beside a hexagon accessibility map (aopdata).
      Front matter: kicker, title, lede, [cta] url/label, [cta_alt] url/label,
-     [map] image, title (accessible description), caption, legend_low, legend_high, source,
-     origin_label, origin_note. The map image is static/img/maps/*.svg (built from aopdata). */}}
+     [map] caption, legend_low, legend_high, source, origin_label, pause_label, play_label, hold (ms),
+     and [[map.cities]] name, image, x, y (peak-access hex in the map's viewBox), note, title (accessible description).
+     Maps are static/img/maps/<city>_jobs.svg, built by quality_reports/mockups/assets/export_cities.R.
+     The first city is rendered as a plain <img> (works without JS); js/aop.js rotates the rest with a
+     ripple that fills each map outwards from the peak-access hex. */}}
 {{ $page := .page }}
 {{ $p := $page.Params }}
 {{ $m := $p.map }}
+{{ $cities := slice }}
+{{ range $m.cities }}
+  {{ $cities = $cities | append (dict "name" .name "url" (.image | relURL) "x" .x "y" .y "note" .note "title" .title) }}
+{{ end }}
+{{ $first := index $cities 0 }}
+{{/* Annotation sits on the side away from the pin so it doesn't cover the peak. Mirrored in js/aop.js. */}}
+{{ $right := gt $first.x 520 }}
+{{ $lx := cond $right 1000 0 }}
+{{ $bend := cond $right 700 300 }}
 <div class="hero">
   <div class="hero-text">
-    {{ with $p.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
+    {{ with $p.kicker }}<p class="kicker" data-hero-kicker>{{ . }}</p>{{ end }}
     <h1>{{ $page.Title | markdownify }}</h1>
     {{ with $p.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
     <div class="cta">
@@ -15,21 +27,24 @@
       {{ with $p.cta_alt }}<a href="{{ .url | relLangURL }}">{{ .label }}</a>{{ end }}
     </div>
   </div>
-  <figure class="map">
-    <div class="map-frame">
-      <img src="{{ $m.image | relURL }}" width="1020" height="852" alt="{{ $m.title }}">
-      {{/* Origin annotation drawn over the image in the same coordinate system (viewBox -10 -10 1020 852). */}}
-      <svg class="map-note" viewBox="-10 -10 1020 852" aria-hidden="true" focusable="false">
-        <polygon points="491.3,265.2 478.3,272.7 465.3,265.2 465.3,250.2 478.3,242.7 491.3,250.2" fill="#F77F00" stroke="#FAF8F3" stroke-width="3"/>
-        <polyline points="0,48 300,48 466.3,247.7" fill="none" stroke="#003049" stroke-width="1.5"/>
-        <text class="note" x="0" y="18" font-size="28" paint-order="stroke" stroke="#FAF8F3" stroke-width="6">{{ $m.origin_label }}</text>
-        <text class="note-sub" x="0" y="40" font-size="21" paint-order="stroke" stroke="#FAF8F3" stroke-width="6">{{ $m.origin_note }}</text>
+  <figure class="map" data-hero-map data-hold="{{ $m.hold | default 4000 }}">
+    <div class="map-frame" role="img" aria-label="{{ $first.title }}">
+      <img class="map-layer" src="{{ $first.url }}" width="1020" height="852" alt="">
+      {{/* Annotation drawn over the map in the same coordinate system (viewBox -10 -10 1020 852). */}}
+      <svg class="map-note is-shown" viewBox="-10 -10 1020 852" aria-hidden="true" focusable="false">
+        <polyline class="note-lead" points="{{ $lx }},48 {{ $bend }},48 {{ $first.x }},{{ sub $first.y 11 }}" fill="none" stroke="#003049" stroke-width="1.5"/>
+        <circle class="note-pin" cx="{{ $first.x }}" cy="{{ $first.y }}" r="11" fill="#F77F00" stroke="#FAF8F3" stroke-width="3"/>
+        <text class="note" x="{{ $lx }}" y="18" text-anchor="{{ cond $right "end" "start" }}" font-size="28" paint-order="stroke" stroke="#FAF8F3" stroke-width="6">{{ $m.origin_label }}</text>
+        <text class="note-sub" x="{{ $lx }}" y="40" text-anchor="{{ cond $right "end" "start" }}" font-size="21" paint-order="stroke" stroke="#FAF8F3" stroke-width="6">{{ $first.note }}</text>
       </svg>
     </div>
     <figcaption>
       <span>{{ $m.caption }}</span>
       <span class="legend" aria-hidden="true">{{ $m.legend_low }} <i style="background:#F1EDE4"></i><i style="background:#DCE3E6"></i><i style="background:#BFCBD1"></i><i style="background:#8FA5B1"></i><i style="background:#4D6D7E"></i><i style="background:#003049"></i> {{ $m.legend_high }}</span>
-      <span>{{ $m.source | markdownify }}</span>
+      <span class="map-source">{{ $m.source | markdownify }}
+        <button class="map-pause" type="button" aria-pressed="false" data-pause="{{ $m.pause_label | default "Pause" }}" data-play="{{ $m.play_label | default "Play" }}" hidden>{{ $m.pause_label | default "Pause" }}</button>
+      </span>
     </figcaption>
+    <script type="application/json" class="map-cities">{{ $cities | jsonify | safeJS }}</script>
   </figure>
 </div>
