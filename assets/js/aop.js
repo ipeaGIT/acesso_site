@@ -122,4 +122,72 @@
 
     if (!paused) { load(1); schedule(); }
   }
+
+  // 4. Data page picker ([data-aop-data], widget aop_data): tema -> modo -> ano -> one file and the matching
+  //    aopdata call. Data: the JSON of data/datasets.yaml in .aop-data-json. The year <select> lists only the
+  //    years that exist for the chosen tema + modo (newest first); `soon` years show disabled.
+  document.querySelectorAll('[data-aop-data]').forEach(function (box) {
+    var src = box.querySelector('.aop-data-json');
+    if (!src) { return; }
+    var D = JSON.parse(src.textContent), lang = box.dataset.lang, base = box.dataset.base, t = box.dataset;
+    var $ = function (s) { return box.querySelector(s); };
+    var $$ = function (s) { return box.querySelectorAll(s); };
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var S = { theme: D.themes[0].id, mode: null, year: null };
+    var select = $('#aop-data-year'), hint = $('#aop-data-year-hint');
+
+    function pick() {
+      var th = D.themes.filter(function (x) { return x.id === S.theme; })[0];
+      if (!th.modes) { return { th: th, m: th, txt: th[lang] }; }
+      var m = th.modes.filter(function (x) { return x.id === S.mode; })[0] || th.modes[th.modes.length > 1 ? 1 : 0];
+      S.mode = m.id;
+      return { th: th, m: m, txt: m[lang] };
+    }
+
+    function render(why) {
+      var c = pick(), th = c.th, m = c.m, msg = '';
+      $$('[data-theme]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.theme === S.theme ? 'true' : 'false'); });
+      $$('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === S.mode ? 'true' : 'false'); });
+      $('[data-step="mode"]').hidden = !th.modes;
+      $('[data-step="year"]').hidden = !!th.file;
+      $('[data-step-n]').textContent = th.modes ? '3' : '2';
+
+      var file = th.file;
+      if (!th.file) {
+        var files = (m.files || []).slice().sort(function (a, b) { return b.year - a.year; });
+        var years = files.map(function (f) { return f.year; });
+        if (years.indexOf(S.year) === -1) {
+          if (S.year && why === 'mode') { msg = t.tFallback.replace('{old}', S.year).replace('{new}', years[0]); }
+          S.year = years[0];
+        }
+        var soon = (m.soon || []).slice().sort(function (a, b) { return b - a; });
+        select.innerHTML = soon.map(function (y) { return '<option disabled>' + y + ' — ' + esc(t.tSoon) + '</option>'; }).join('') +
+          years.map(function (y) { return '<option value="' + y + '"' + (y === S.year ? ' selected' : '') + '>' + y + '</option>'; }).join('');
+        hint.textContent = msg || years.length + ' ' + (years.length > 1 ? t.tMany : t.tOne);
+        file = files.filter(function (f) { return f.year === S.year; })[0].file;
+      }
+
+      $('[data-out="file"]').textContent = file;
+      $('[data-out="what"]').textContent = c.txt.what;
+      $('[data-out="coverage"]').textContent = c.txt.coverage;
+      $('[data-out="format"]').textContent = th.file ? t.tGpkg : t.tCsv;
+      var a = $('[data-out="link"]');
+      a.href = base + file;
+      a.querySelector('span').textContent = th.file ? t.tDlGpkg : t.tDlCsv;
+
+      var args = ['city = "all"'];
+      if (th.modes) { args.push('mode = ' + m.arg); }
+      if (!th.file) { args.push('year = ' + S.year); }
+      var note = m.note ? '  ' + m.note[lang] : '';
+      $('[data-out="code"]').textContent = th.fn + '(\n  ' + args.join(',\n  ') + '\n)' + note;
+    }
+
+    $$('[data-theme]').forEach(function (b) { b.addEventListener('click', function () { S.theme = b.dataset.theme; render('theme'); }); });
+    $$('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { S.mode = b.dataset.mode; render('mode'); }); });
+    select.addEventListener('change', function () { S.year = +select.value; render('year'); });
+
+    render('init');
+    $('.builder').hidden = false;          // the picker needs JS; without it the open list below is the page
+    $('.allfiles').removeAttribute('open');
+  });
 })();

@@ -5,7 +5,7 @@
 
 widget = "blank"  # See https://sourcethemes.com/academic/docs/page-builder/
 headless = true  # This file represents a page section.
-active = true  # Activate this widget? true/false
+active = false  # Replaced by 0-dados.md (Atlas data page); kept for reference.
 weight = 10  # Order that this section will appear.
 
 title = ""

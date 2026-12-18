@@ -1,0 +1,70 @@
+# AOP data downloads (data page, widget aop_data). Single source of truth for the picker and the full file list.
+#
+# To publish a new year: add one `- {year: ..., file: ...}` line under the dataset (or mode) and, if it was
+# listed under `soon`, remove it from there. Years can differ between datasets and between modes.
+#
+# themes[].fn: aopdata R function shown in the "same in R" snippet; modes[].arg: its `mode =` value.
+# thumb: tema-card image (static/img/maps/thumb_*.png, Fortaleza 2019, decorative).
+# soon: years announced but not yet published (shown greyed out, not downloadable).
+# file (instead of files): a dataset with no years, e.g. the H3 grid.
+base_url: https://www.ipea.gov.br/geobr/aopdata/data/website_data/
+
+themes:
+  - id: access
+    fn: read_access
+    thumb: img/maps/thumb_access.png
+    pt: Acessibilidade
+    en: Accessibility
+    modes:
+      - id: active
+        arg: '"walk"'
+        icons: [walk, bike]
+        note: {pt: '# ou "bicycle"', en: '# or "bicycle"'}
+        pt: {name: "A pé e bicicleta", what: "Acesso a empregos, saúde, educação e CRAS a pé e de bicicleta", coverage: "20 cidades"}
+        en: {name: "Walking and cycling", what: "Access to jobs, health, education and social assistance on foot and by bike", coverage: "20 cities"}
+        files:
+          - {year: 2017, file: aop_access_active_2017_v2.csv}
+          - {year: 2018, file: aop_access_active_2018_v2.csv}
+          - {year: 2019, file: aop_access_active_2019_v2.csv}
+      - id: public_transport
+        arg: '"public_transport"'
+        icons: [bus]
+        pt: {name: "Transporte público", what: "Acesso por transporte público no pico da manhã", coverage: "Cidades com dados de GTFS"}
+        en: {name: "Public transport", what: "Access by public transport in the morning peak", coverage: "Cities with GTFS data"}
+        files:
+          - {year: 2017, file: aop_access_publictransport_2017_v2.csv}
+          - {year: 2018, file: aop_access_publictransport_2018_v2.csv}
+          - {year: 2019, file: aop_access_publictransport_2019_v2.csv}
+      - id: car
+        arg: '"car"'
+        icons: [car]
+        pt: {name: "Automóvel", what: "Acesso por automóvel no pico da manhã", coverage: "20 cidades"}
+        en: {name: "Car", what: "Access by car in the morning peak", coverage: "20 cities"}
+        files:
+          - {year: 2019, file: aop_access_car_2019_v2.csv}
+
+  - id: landuse
+    fn: read_landuse
+    thumb: img/maps/thumb_landuse.png
+    pt: {name: "Uso do solo", what: "Empregos, estabelecimentos de saúde, escolas e CRAS por hexágono", coverage: "20 cidades"}
+    en: {name: "Land use", what: "Jobs, health facilities, schools and social assistance centres by hexagon", coverage: "20 cities"}
+    files:
+      - {year: 2017, file: aop_landuse_2017_v2.csv}
+      - {year: 2018, file: aop_landuse_2018_v2.csv}
+      - {year: 2019, file: aop_landuse_2019_v2.csv}
+
+  - id: population
+    fn: read_population
+    thumb: img/maps/thumb_population.png
+    pt: {name: "População", what: "População por cor, sexo, idade e renda (Censo)", coverage: "20 cidades"}
+    en: {name: "Population", what: "Population by race, sex, age and income (Census)", coverage: "20 cities"}
+    files:
+      - {year: 2010, file: aop_population_2010_v2.csv}
+    soon: [2022]
+
+  - id: grid
+    fn: read_grid
+    thumb: img/maps/thumb_grid.png
+    pt: {name: "Grade H3", what: "Hexágonos H3 de resolução 9 que unem todas as tabelas por id_hex", coverage: "20 cidades"}
+    en: {name: "H3 grid", what: "Resolution-9 H3 hexagons that join every table by id_hex", coverage: "20 cities"}
+    file: aop_hex_grid_v2.gpkg

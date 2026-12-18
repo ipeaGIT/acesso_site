@@ -43,5 +43,5 @@ user_groups:
 ---
 
 <p align="justify">
-Gabriel H. Carvalho is a PhD candidate in Transportation and Civil Engineering at UPC Barcelona Tech. His research focuses on sustainable city planning and design, with an emphasis on active transportation and urban accessibility. He also collaborates with the Barcelona municipality on the Barcelona Bases project, which promotes sustainable urban development equity. Gabriel is currently a visiting PhD student at the Access to Opportunities Lab (AOP-lab) at Ipea.
+Gabriel H. Carvalho is a PhD candidate in Transportation and Civil Engineering at UPC Barcelona Tech. His research focuses on sustainable city planning and design, with an emphasis on active transportation and urban accessibility. He also collaborates with the Barcelona municipality on the Barcelona Bases project, which promotes sustainable urban development equity. Gabriel is currently a visiting PhD student at the Access to Opportunities Lab (AOP Lab) at Ipea.
 </p>

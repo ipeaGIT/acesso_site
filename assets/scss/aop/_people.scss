@@ -3,12 +3,12 @@
 .people-person { text-align: center; margin-bottom: 34px; }
 .people-person .portrait { width: 168px; height: 168px; max-width: 100%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--rule); filter: saturate(.9); margin: 0 auto; display: block; }
 .people-person .portrait-title { margin-top: 12px; }
-.people-person .portrait-title h2 { font-family: var(--serif); font-size: 18px; font-weight: 600; margin: 0 0 2px; }
+.people-person .portrait-title h2 { font-family: var(--heading); font-size: 18px; font-weight: 500; margin: 0 0 2px; }
 .people-person .portrait-title h2 a { color: var(--ink); text-decoration: none; }
 .people-person .portrait-title h3 { font-family: var(--sans); font-size: 14px; font-weight: 400; color: var(--muted); }
 @media (max-width: 575.98px) { .people-person .portrait { width: 132px; height: 132px; } }
 
-// Group heads: left-aligned kicker + serif title over an ink rule; people grid stays 4-up.
+// Group heads: left-aligned kicker + heading title over an ink rule; people grid stays 4-up.
 .people-widget { justify-content: flex-start !important; }
 .people-group-head { text-align: left; margin-top: 28px; }
 .people-group-head::before { content: ""; display: block; border-top: 1px solid var(--ink); margin-bottom: 18px; }

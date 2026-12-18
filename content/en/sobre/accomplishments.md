@@ -35,7 +35,7 @@ item:
 - certificate_url:
   date_end: ""
   date_start: "2025-11-02"
-  description: "  Lab de Acesso a Oportunidades (AOP-Lab)"
+  description: "  Lab de Acesso a Oportunidades (AOP Lab)"
   organization: Ministério das Cidades
   organization_url: ""
   title: "Prêmio Bicicleta Brasil, categoria Concientização"

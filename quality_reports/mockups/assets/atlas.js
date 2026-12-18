@@ -5,7 +5,7 @@
   const D = window.FORTALEZA;
 
   function renderMap(svg, variable, opts) {
-    if (!D || !svg) return;
+    if (!D || !svg || !D.cls[variable]) return;
     opts = opts || {};
     const pad = opts.pad || 10;
     svg.setAttribute('viewBox', `${-pad} ${-pad} ${D.w + 2 * pad} ${D.h + 2 * pad}`);

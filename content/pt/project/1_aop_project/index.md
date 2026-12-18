@@ -32,7 +32,7 @@ external_link: ""
 
 # Projeto Acesso a Oportunidades:
 
-Um dos pilares AOP-Lab é o "Projeto Acesso a Oportunidades", que traz estimativas em alta resolução espacial de acesso a postos de emprego, serviços públicos de saúde, educação e proteção social por modo de transporte para as maiores cidades do Brasil.
+Um dos pilares AOP Lab é o "Projeto Acesso a Oportunidades", que traz estimativas em alta resolução espacial de acesso a postos de emprego, serviços públicos de saúde, educação e proteção social por modo de transporte para as maiores cidades do Brasil.
 
 ## Objetivos:
 

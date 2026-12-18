@@ -32,7 +32,7 @@ external_link: ""
 
 # Access to Opportunities Project:
 
-The flagship project of the AOP-Lab is the "Access to Opportunities Project," which generates high spatial resolution estimates of access to employment, public health services, education, and social welfare by transportation mode for Brazil's largest cities.
+The flagship project of the AOP Lab is the "Access to Opportunities Project," which generates high spatial resolution estimates of access to employment, public health services, education, and social welfare by transportation mode for Brazil's largest cities.
 
 ## Goals:
 <p align="justify">

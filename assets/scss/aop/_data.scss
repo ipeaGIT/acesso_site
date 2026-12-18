@@ -1,0 +1,73 @@
+// Data page (widget aop_data): picker + full file list + citations. Mockup: quality_reports/mockups/dados_d2.html.
+.wg-aop-data { padding-bottom: 24px; }
+
+.aop-data .builder { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border: 1px solid var(--ink); background: var(--raised); }
+.aop-data .builder[hidden] { display: none; }
+.aop-data .steps { padding: 30px 34px; border-right: 1px solid var(--rule); }
+.aop-data .step { border: 0; margin: 0 0 30px; padding: 0; min-width: 0; }
+.aop-data .step:last-child { margin-bottom: 0; }
+.aop-data .step[hidden] { display: none; }
+.aop-data .step .h { display: flex; gap: 12px; align-items: center; margin: 0 0 12px; padding: 0; font-size: inherit; width: auto; }
+.aop-data .step .h b { font: 500 12.5px var(--mono); color: #fff; background: var(--ink); border-radius: 50%; width: 24px; height: 24px; display: inline-grid; place-items: center; flex: none; }
+.aop-data .step .h span { font: 500 19px var(--heading); color: var(--ink); }
+
+.aop-data .opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.aop-data .opt { border: 1px solid var(--rule); border-radius: 4px; padding: 10px; text-align: left; background: var(--paper); font: 400 14px var(--sans); color: var(--ink); cursor: pointer; display: block; }
+.aop-data .opt img { width: 100%; height: 64px; object-fit: contain; display: block; margin-bottom: 8px; }
+.aop-data .opt small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.aop-data .opt:hover { border-color: var(--muted); }
+.aop-data .opt[aria-pressed="true"] { border: 2px solid var(--ink); padding: 9px; background: #fff; box-shadow: 0 0 0 3px #DCE3E6; }
+
+.aop-data .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.aop-data .pill { font: 400 14px var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--muted); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.aop-data .pill svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.aop-data .pill[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.aop-data .yrow { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.aop-data .yearsel { position: relative; display: inline-block; }
+.aop-data .yearsel select { appearance: none; -webkit-appearance: none; font: 500 16px var(--mono); color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 4px; padding: 10px 44px 10px 14px; min-width: 190px; cursor: pointer; }
+.aop-data .yearsel::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.aop-data .hint { font-size: 13px; color: var(--muted); margin: 0; }
+
+.aop-data .result { padding: 30px; background: var(--paper); display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.aop-data .result .kicker { margin: 0 0 6px; }
+.aop-data .fname { font: 500 15px var(--mono); color: var(--ink); word-break: break-all; margin: 0; }
+.aop-data dl.kv { grid-template-columns: 110px 1fr; font-size: 14.5px; }
+.aop-data .dl { font: 400 15px/1 var(--mono); border-radius: 3px; padding: 14px 18px; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; justify-content: flex-start; }
+.aop-data .dl.solid { background: var(--ink); color: #fff; border: 1px solid var(--ink); }
+.aop-data .dl.solid:hover, .aop-data .dl.solid:focus { background: var(--aop-dark); color: #fff; }
+.aop-data .dl-icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.aop-data .snippet { font: 400 13px/1.6 var(--mono); background: #0B2433; color: #E6EDF0; padding: 12px 14px; border-radius: 4px; margin: 0; white-space: pre-wrap; border: 0; }
+.aop-data .snippet code { color: inherit; background: none; padding: 0; font: inherit; }
+.aop-data .links { font-size: 14px; margin: 0; }
+
+.aop-data .allfiles { margin-top: 40px; }
+.aop-data .allfiles summary { cursor: pointer; font: 500 15px var(--sans); color: var(--ink); padding: 14px 0; border-top: 1px solid var(--rule); }
+.aop-data .flist { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 8px; }
+.aop-data .flist th, .aop-data .flist td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; }
+.aop-data .flist th { width: 300px; color: var(--ink); font-weight: 500; }
+.aop-data .flist th small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.aop-data .ys { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 400 13.5px var(--mono); }
+.aop-data .ys .soon { color: var(--muted); font-style: italic; }
+
+.aop-data-cite { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--rule); }
+.aop-data-cite .cite-for { font: 400 12px var(--mono); color: var(--muted); margin: 16px 0 0; text-transform: uppercase; letter-spacing: .06em; }
+.aop-data-cite .cite-row .aop-item { border-top: 0; padding-top: 6px; }
+.aop-data-cite .cite-row { border-top: 1px solid var(--rule); }
+
+@media (max-width: 900px) {
+  .aop-data .builder { grid-template-columns: minmax(0, 1fr); }
+  .aop-data .steps { border-right: 0; border-bottom: 1px solid var(--rule); padding: 22px 18px; }
+  .aop-data .result { padding: 22px 18px; }
+  .aop-data .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aop-data .flist th { width: 40%; }
+}
+
+// Shared bits the data page needs (from the mockup kit; not yet defined elsewhere in the theme).
+.aop-data dl.kv { display: grid; margin: 0; }
+.aop-data dl.kv dt { font: 400 12.5px var(--mono); color: var(--muted); padding: 10px 0; border-top: 1px solid var(--rule); font-weight: 400; }
+.aop-data dl.kv dd { margin: 0; padding: 9px 0; border-top: 1px solid var(--rule); }
+.aop-data-cite .section-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); margin-bottom: 24px; align-items: end; }
+.aop-data-cite .section-head h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); }
+.aop-data-cite .section-head p { margin: 0; max-width: 60ch; }
+@media (max-width: 900px) { .aop-data-cite .section-head { grid-template-columns: minmax(0, 1fr); gap: 10px; } }

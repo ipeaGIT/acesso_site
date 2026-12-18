@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dados · D Seletor v2 — AOP Lab · mockup</title>
+<link rel="stylesheet" href="assets/atlas.css"><link rel="stylesheet" href="assets/dados.css"></head>
+<body><span class="concept-tag">D · Seletor v2</span>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img class="lockup" src="assets/aop-lab_horizontal-pt_color.svg" width="260" height="81" alt="AOP Lab"><img class="mark" src="assets/aop-lab_mark_color.svg" width="48" alt=""></a>
+<nav class="nav"><a href="#">Sobre</a><a href="#">Projetos</a><a href="#">Mapa</a><a href="#" aria-current="page">Dados</a><a href="publicacoes.html">Publicações</a><a href="software.html">Software</a><a href="equipe.html">Equipe</a>
+<span class="lang"><b>PT</b> | EN</span><button class="menu-btn" type="button">Menu</button></nav></div></header><main><section class="page-head"><div class="wrap"><div><p class="kicker">Dados abertos · baixar</p><h1>Monte o seu arquivo</h1></div><p class="lede" style="max-width:54ch">Escolha o tema, o modo e o ano. Cada arquivo cobre todas as cidades; o mesmo recorte sai em uma linha de R ou Python.</p></div></section>
+<div class="wrap"><p class="example-note" id="example" hidden>Exemplo ilustrativo: anos futuros simulados para mostrar como a lista cresce.</p><div class="builder">
+<div class="steps">
+<div class="step"><div class="h"><b>1</b><span>Tema</span></div><div class="opts">
+<button class="opt" type="button" data-theme="access"><svg data-map="jobs" data-gap="0.6"></svg>Acessibilidade<small></small></button>
+<button class="opt" type="button" data-theme="landuse"><svg data-map="school" data-gap="0.6"></svg>Uso do solo<small></small></button>
+<button class="opt" type="button" data-theme="pop"><svg data-map="income" data-gap="0.6"></svg>População<small></small></button>
+<button class="opt" type="button" data-theme="grid"><svg data-map="grid" data-gap="0.6"></svg>Grade H3<small></small></button></div></div>
+<div class="step" id="step-mode"><div class="h"><b>2</b><span>Modo de transporte</span></div><div class="pills">
+<button class="pill" type="button" data-mode="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6-2-3 1-5 4 4 3 1M8 12l2-5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9h6l3.5 8M9 9l3 8 3-8M8 6h3"/></svg> A pé e bicicleta</button>
+<button class="pill" type="button" data-mode="pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="3" width="14" height="15" rx="2"/><path d="M5 11h14M8 21v-3M16 21v-3"/><circle cx="8.5" cy="14.5" r=".8"/><circle cx="15.5" cy="14.5" r=".8"/></svg> Transporte público</button>
+<button class="pill" type="button" data-mode="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 16v-4l2-5h12l2 5v4zM4 16v3M20 16v3M4 12h16"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/></svg> Automóvel</button></div></div>
+<div class="step" id="step-year"><div class="h"><b class="n">3</b><span>Ano</span></div><div class="yrow">
+<label class="yearsel"><span class="sr-only" style="position:absolute;left:-9999px">Ano</span><select id="year"></select><div class="fake-list" id="fake" hidden></div></label>
+<p class="hint" id="year-hint"></p></div></div>
+</div>
+<div class="result"><p class="kicker" style="margin:0">Seu arquivo</p>
+<div class="fname" id="fname"></div>
+<dl class="kv"><dt>Conteúdo</dt><dd id="what"></dd><dt>Cobertura</dt><dd id="cov"></dd><dt>Formato</dt><dd id="fmt"></dd></dl>
+<a class="dl solid big" id="dl" href="#"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg> <span>Baixar CSV</span></a>
+<div><p class="kicker" style="margin-bottom:6px">O mesmo no R · pacote aopdata</p><div class="snippet" id="snip"></div></div>
+<p style="font-size:14px;margin:0"><a href="#">Dicionário de variáveis</a> · <a href="#">Documentação do aopdata</a> · <a href="#">Código no GitHub</a></p></div>
+</div>
+<details class="allfiles" style="margin-top:40px" open><summary id="allsum">Ver todos os arquivos</summary><table class="flist"><tbody id="flist"></tbody></table></details>
+</div><section class="block"><div class="wrap"><div class="section-head"><div><p class="kicker">Citação</p><h2>Como citar</h2></div><p>Se você usar os dados ou o código do projeto, cite os estudos originais.</p></div><ol class="biblio">
+<li><span class="yr">2022</span><div><span class="t">Distribuição espacial de características sociodemográficas e localização de empregos e serviços públicos das vinte maiores cidades do Brasil</span><span class="a"><b>Pereira, R. H. M.</b> et al. · Texto para Discussão 2772, Ipea · <em>dados de população e uso do solo</em></span><div class="pub-links"><a class="btn" href="#">PDF</a><a class="btn" href="#">Citar</a></div></div><span class="type">TD 2772</span></li>
+<li><span class="yr">2022</span><div><span class="t">Estimativas de acessibilidade a empregos e serviços públicos via transporte ativo, público e privado nas 20 maiores cidades do Brasil em 2017, 2018, 2019</span><span class="a"><b>Pereira, R. H. M.</b> et al. · Texto para Discussão 2800, Ipea · <em>dados de acessibilidade</em></span><div class="pub-links"><a class="btn" href="#">PDF</a><a class="btn" href="#">Citar</a></div></div><span class="type">TD 2800</span></li></ol></div></section></main><footer class="site-footer"><div class="wrap">
+<img class="mark" src="assets/aop-lab_mark_color.svg" width="56" alt="AOP Lab">
+<div class="cols"><div><span>Laboratório</span><a href="#">Sobre</a><a href="#">Equipe</a><a href="#">Contato</a></div>
+<div><span>Recursos</span><a href="#">Dados</a><a href="#">Software</a><a href="#">Publicações</a></div>
+<div><span>Siga</span><a href="#">GitHub</a><a href="#">Bluesky</a><a href="#">YouTube</a></div></div>
+<div class="inst"><img src="../../static/img/logos/logoipea_azul.png" alt="Ipea">Conteúdo sob licença CC BY 4.0</div></div></footer>
+<script src="assets/fortaleza.js"></script><script src="assets/atlas.js"></script><script src="assets/dados.js"></script><script src="assets/dados_d2.js"></script><script>if(location.search.includes("open"))document.getElementById("fake").hidden=false;</script></body></html>

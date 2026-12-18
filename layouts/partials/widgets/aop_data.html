@@ -1,0 +1,130 @@
+{{/* AOP Lab "Atlas" data page: a picker (tema → modo → ano → one file + the matching aopdata line),
+     the full list of files, and how to cite. Files and years come from data/datasets.yaml; the picker
+     is driven by assets/js/aop.js from the JSON emitted below. Without JavaScript the picker stays
+     hidden and the full list (open) is the download page.
+     Front matter: links (dictionary, docs, code), citations (publication paths), cite_kicker, cite_title, cite_lede. */}}
+{{ $page := .page }}
+{{ $p := $page.Params }}
+{{ $lang := site.Language.Lang }}
+{{ $is_pt := eq $lang "pt" }}
+{{ $d := site.Data.datasets }}
+{{ $base := $d.base_url }}
+{{ $icons := dict
+  "walk" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6-2-3 1-5 4 4 3 1M8 12l2-5"/></svg>`
+  "bike" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9h6l3.5 8M9 9l3 8 3-8M8 6h3"/></svg>`
+  "bus" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="15" rx="2"/><path d="M5 11h14M8 21v-3M16 21v-3"/></svg>`
+  "car" `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16v-4l2-5h12l2 5v4zM4 16v3M20 16v3M4 12h16"/></svg>`
+}}
+{{ $dl := `<svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>` }}
+
+<div class="aop-data" data-aop-data
+  data-base="{{ $base }}" data-lang="{{ $lang }}"
+  data-t-one="{{ cond $is_pt "ano disponível" "year available" }}"
+  data-t-many="{{ cond $is_pt "anos disponíveis" "years available" }}"
+  data-t-soon="{{ cond $is_pt "em breve" "coming soon" }}"
+  data-t-fallback="{{ cond $is_pt "{old} não existe para esta seleção; mostrando {new}." "{old} is not available for this selection; showing {new}." }}"
+  data-t-csv="{{ cond $is_pt "CSV · junte à grade H3 pela coluna id_hex" "CSV · join to the H3 grid on the id_hex column" }}"
+  data-t-gpkg="{{ cond $is_pt "GeoPackage · abre no QGIS e no ArcGIS" "GeoPackage · opens in QGIS and ArcGIS" }}"
+  data-t-dl-csv="{{ cond $is_pt "Baixar CSV" "Download CSV" }}"
+  data-t-dl-gpkg="{{ cond $is_pt "Baixar GeoPackage" "Download GeoPackage" }}">
+
+  <div class="builder" hidden>
+    <div class="steps">
+      <fieldset class="step">
+        <legend class="h"><b aria-hidden="true">1</b><span>{{ cond $is_pt "Tema" "Dataset" }}</span></legend>
+        <div class="opts">
+          {{ range $d.themes }}
+            {{ $name := index . $lang }}{{ if not .modes }}{{ $name = $name.name }}{{ end }}
+            {{ $ys := slice }}
+            {{ range (.modes | default (slice .)) }}{{ range .files }}{{ $ys = $ys | append .year }}{{ end }}{{ end }}
+            {{ $ys = sort $ys }}
+            <button class="opt" type="button" data-theme="{{ .id }}" aria-pressed="false">
+              <img src="{{ .thumb | relURL }}" alt="" width="280" height="233" loading="lazy">
+              <span class="opt-name">{{ $name }}</span>
+              <small>{{ if .file }}GeoPackage{{ else if gt (len $ys) 1 }}{{ index $ys 0 }}–{{ index $ys (sub (len $ys) 1) }}{{ else }}{{ index $ys 0 }}{{ end }}</small>
+            </button>
+          {{ end }}
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="mode">
+        <legend class="h"><b aria-hidden="true">2</b><span>{{ cond $is_pt "Modo de transporte" "Transport mode" }}</span></legend>
+        <div class="pills">
+          {{ range $d.themes }}{{ range .modes }}
+            <button class="pill" type="button" data-mode="{{ .id }}" aria-pressed="false">
+              {{- range .icons }}{{ index $icons . | safeHTML }}{{ end }} {{ (index . $lang).name -}}
+            </button>
+          {{ end }}{{ end }}
+        </div>
+      </fieldset>
+
+      <div class="step" data-step="year">
+        <label class="h" for="aop-data-year"><b aria-hidden="true" data-step-n>3</b><span>{{ cond $is_pt "Ano" "Year" }}</span></label>
+        <div class="yrow">
+          <span class="yearsel"><select id="aop-data-year" aria-describedby="aop-data-year-hint"></select></span>
+          <p class="hint" id="aop-data-year-hint" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <p class="kicker">{{ cond $is_pt "Seu arquivo" "Your file" }}</p>
+      <p class="fname" data-out="file"></p>
+      <dl class="kv">
+        <dt>{{ cond $is_pt "Conteúdo" "Contents" }}</dt><dd data-out="what"></dd>
+        <dt>{{ cond $is_pt "Cobertura" "Coverage" }}</dt><dd data-out="coverage"></dd>
+        <dt>{{ cond $is_pt "Formato" "Format" }}</dt><dd data-out="format"></dd>
+      </dl>
+      <a class="dl solid big" data-out="link" href="#">{{ $dl | safeHTML }} <span></span></a>
+      <div>
+        <p class="kicker">{{ cond $is_pt "O mesmo no R · pacote aopdata" "The same in R · aopdata package" }}</p>
+        <pre class="snippet"><code class="nohighlight" data-out="code"></code></pre>
+      </div>
+      <p class="links">
+        {{ range $i, $l := $p.links }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}" rel="noopener">{{ $l.label }}</a>{{ end }}
+      </p>
+    </div>
+  </div>
+
+  <details class="allfiles" open>
+    <summary>{{ cond $is_pt "Todos os arquivos" "All files" }}</summary>
+    <table class="flist">
+      <tbody>
+      {{ range $d.themes }}
+        {{ $t := . }}
+        {{ range (.modes | default (slice .)) }}
+          {{ $tname := index $t $lang }}{{ if not $t.modes }}{{ $tname = $tname.name }}{{ end }}
+          <tr>
+            <th scope="row">{{ $tname }}{{ if $t.modes }}<small>{{ (index . $lang).name }}</small>{{ end }}</th>
+            <td><div class="ys">
+              {{- if .file }}<a href="{{ $base }}{{ .file }}" download>GeoPackage</a>{{ end -}}
+              {{- range (sort (.soon | default slice) "value" "desc") }}<span class="soon">{{ . }} {{ cond $is_pt "em breve" "coming soon" }}</span>{{ end -}}
+              {{- range (sort (.files | default slice) "year" "desc") }}<a href="{{ $base }}{{ .file }}" download>{{ .year }}</a>{{ end -}}
+            </div></td>
+          </tr>
+        {{ end }}
+      {{ end }}
+      </tbody>
+    </table>
+  </details>
+
+  <script type="application/json" class="aop-data-json">{{ $d | jsonify | safeJS }}</script>
+</div>
+
+{{ with $p.citations }}
+<div class="aop-data-cite">
+  <div class="section-head">
+    <div><p class="kicker">{{ $p.cite_kicker }}</p><h2>{{ $p.cite_title }}</h2></div>
+    {{ with $p.cite_lede }}<p>{{ . | markdownify }}</p>{{ end }}
+  </div>
+  {{ range . }}
+    {{ $for := .for }}
+    {{ with site.GetPage .path }}
+      <div class="cite-row">
+        {{ with $for }}<p class="cite-for">{{ . }}</p>{{ end }}
+        {{ partial "li_compact" . }}
+      </div>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

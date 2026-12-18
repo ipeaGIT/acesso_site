@@ -66,4 +66,4 @@ subtitle = ""
 
 # Projects
 
-The AOP-Lab is involved in several projects and partnerships with public and private institutions. More informantion <a href="/acessooportunidades/en/projetos/">here</a>.
+The AOP Lab is involved in several projects and partnerships with public and private institutions. More informantion <a href="/acessooportunidades/en/projetos/">here</a>.

@@ -52,12 +52,14 @@ subtitle = ""
  
 +++
 
-<img align="left" src="/acessooportunidades/img/icon-512.png" width="80">
-<p align="justify"><h1>  Lab de Acesso a Oportunidades (AOP-Lab)</h1></p>
+<div style="display: flex; align-items: center; gap: 20px; margin-bottom: 16px;">
+  <img src="/acessooportunidades/img/brand/aop-lab_mark_color.svg" width="72" height="80" alt="" style="flex: none;">
+  <h1 style="margin: 0;">Lab de Acesso a Oportunidades (AOP Lab)</h1>
+</div>
 
 <img align="right" src="/acessooportunidades/img/logos/logoipea_azul.png" width="350">
 
 <p align="justify"> 
-O Lab de Acesso a Oportunidades (AOP-Lab) é um grupo de pesquisa sediado no <a href="http://www.ipea.gov.br/">Instituto de Pesquisa Econômica Aplicada (Ipea)</a>, e que investiga as condições de mobilidade urbana e de acesso a oportunidades nas cidades brasileiras. O AOP-Lab realiza estudos e desenvolve ferramentas computacionais e de dados para acessibilidade espacial e planejamento urbano, com foco em questões de desigualdades sociais e de mobilidade urbana sustentável.
+O Lab de Acesso a Oportunidades (AOP Lab) é um grupo de pesquisa sediado no <a href="http://www.ipea.gov.br/">Instituto de Pesquisa Econômica Aplicada (Ipea)</a>, e que investiga as condições de mobilidade urbana e de acesso a oportunidades nas cidades brasileiras. O AOP Lab realiza estudos e desenvolve ferramentas computacionais e de dados para acessibilidade espacial e planejamento urbano, com foco em questões de desigualdades sociais e de mobilidade urbana sustentável.
 </p>
 <br/>

@@ -1,7 +1,7 @@
 // Publication lists (li_compact override): bibliography rows with cover thumbnail and link buttons.
 .aop-item { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 28px; align-items: start; padding: 20px 0; border-top: 1px solid var(--rule); }
 .aop-item:first-of-type { border-top-color: var(--ink); }
-.aop-item-title { font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.35; margin: 0 0 6px; }
+.aop-item-title { font-family: var(--heading); font-weight: 500; font-size: 19px; letter-spacing: -.01em; line-height: 1.35; margin: 0 0 6px; }
 .aop-item-title a { color: var(--ink); }
 .aop-item-summary { font-size: 15px; margin: 0 0 6px; }
 .aop-item-meta { font-size: 14.5px; color: var(--text); }

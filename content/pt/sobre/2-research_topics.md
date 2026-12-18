@@ -66,4 +66,4 @@ subtitle = ""
 
 # Projetos
 
-O AOP-Lab realiza diversos projetos de pesquisa em parceria com diferentes instituições públicas e privadas. Mais informações <a href="/acessooportunidades/projetos/">aqui</a>.
+O AOP Lab realiza diversos projetos de pesquisa em parceria com diferentes instituições públicas e privadas. Mais informações <a href="/acessooportunidades/projetos/">aqui</a>.

@@ -43,5 +43,5 @@ user_groups:
 ---
 
 <p align="justify">
-Gabriel H. Carvalho é aluno de doutorado em Engenharia Civil e de Transportes na UPC Barcelona Tech. Sua pesquisa foca no planejamento e design urbano sustentável, com ênfase no transporte ativo e na acessibilidade urbana. Ele também colabora com a prefeitura de Barcelona no projeto Barcelona Bases, que promove a equidade no desenvolvimento urbano sustentável. Gabriel é atualmente aluno visitante de doutorado no Lab de Acesso a Oportunidades (AOP-lab) do Ipea.
+Gabriel H. Carvalho é aluno de doutorado em Engenharia Civil e de Transportes na UPC Barcelona Tech. Sua pesquisa foca no planejamento e design urbano sustentável, com ênfase no transporte ativo e na acessibilidade urbana. Ele também colabora com a prefeitura de Barcelona no projeto Barcelona Bases, que promove a equidade no desenvolvimento urbano sustentável. Gabriel é atualmente aluno visitante de doutorado no Lab de Acesso a Oportunidades (AOP Lab) do Ipea.
 </p>
